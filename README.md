@@ -2,7 +2,7 @@
 
 > 🚧 Projeto em desenvolvimento
 
-Um assistente de atendimento para um **banco fictício**, construído por etapas para
+Um assistente de atendimento para o **Banco Jabuti**, um banco fictício, construído por etapas para
 estudar Engenharia de IA na prática.
 
 ## O problema

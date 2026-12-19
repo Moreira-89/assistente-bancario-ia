@@ -15,7 +15,8 @@ O que o sistema faz, o que não faz e a arquitetura-alvo.
   gerados. A única fonte real são as normas públicas do Banco Central.
 - **Não decide sozinho ações sensíveis.** A contestação de Pix, por exemplo, depende
   da aprovação de um analista.
-- **Não é um banco real** e não se conecta a sistemas bancários reais.
+- **Não é um banco real.** O Banco Jabuti é fictício, e o assistente não se conecta a
+  sistemas bancários reais.
 
 ## Arquitetura-alvo
 
@@ -88,6 +89,6 @@ Cinco conjuntos, cada um ligado a uma etapa do [roadmap](../README.md#roadmap):
 | ---------------------------- | ------------------------ | ------------------------------------------------------ |
 | Mensagens de clientes        | Fictícias                | Etapa 1: classificação de intenção e extração de dados |
 | Normas do BCB                | Públicas (Banco Central) | Etapa 2: RAG                                           |
-| Documentos do banco fictício | Escritos para o projeto  | Etapa 2: RAG                                           |
+| Documentos do Banco Jabuti   | Escritos para o projeto  | Etapa 2: RAG                                           |
 | Dados transacionais          | Gerados com Faker        | Etapa 4: ferramentas dos agentes                       |
 | Datasets de avaliação        | Montados para o projeto  | Etapa 3: avaliação no CI                               |
