@@ -7,7 +7,9 @@ authors = [
     { name = "Moreira-89", email = "contatoparalucasmoreira@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "groq>=1.7.0",
+]
 
 [project.scripts]
 assistente-bancario-ia = "assistente_bancario_ia:main"
