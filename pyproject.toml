@@ -1,7 +1,7 @@
 [project]
 name = "assistente-bancario-ia"
 version = "0.1.0"
-description = "A central de atendimento de um banco fictício recebe milhares de mensagens por dia: dúvidas sobre produtos e regras, pedidos de ações (bloquear cartão, contestar um Pix) e reclamações. O assistente responde dúvidas com base em documentos e cita a fonte, executa ações simples com segurança e encaminha para um humano o que exige decisão."
+description = "A central de atendimento do Banco Jabuti, um banco fictício, recebe milhares de mensagens por dia: dúvidas sobre produtos e regras, pedidos de ações (bloquear cartão, contestar um Pix) e reclamações. O assistente responde dúvidas com base em documentos e cita a fonte, executa ações simples com segurança e encaminha para um humano o que exige decisão."
 readme = "README.md"
 authors = [
     { name = "Moreira-89", email = "contatoparalucasmoreira@gmail.com" }
@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.14"
 dependencies = [
     "groq>=1.7.0",
+    "python-dotenv>=1.2.4",
 ]
 
 [project.scripts]
