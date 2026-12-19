@@ -22,7 +22,7 @@ O que o sistema faz, o que não faz e a arquitetura-alvo.
 
 ```mermaid
 flowchart LR
-    U[Cliente] --> W[App web<br/>Flask]
+    U[Cliente] --> W[App web<br/>FastAPI]
     AN[Analista] --> W
     W --> G[Agente<br/>LangGraph]
 
@@ -37,8 +37,10 @@ flowchart LR
     W --> DB
 ```
 
-- **Flask** é o backend e o frontend num só framework: serve o web chat do cliente
-  e o painel do analista, e chama o agente.
+- **FastAPI** expõe os endpoints JSON que chamam o agente e também serve o frontend:
+  o web chat do cliente e o painel do analista, feitos com HTML, CSS e JavaScript
+  puros, sem framework de frontend. As páginas só conversam com o backend pelos
+  endpoints JSON.
 - **LangGraph** orquestra o agente, que usa quatro componentes:
   - **Guardrails**: barram entradas e saídas indevidas, como prompt injection e dados pessoais.
   - **RAG**: busca nos documentos com pgvector (busca semântica) combinada com busca textual.
@@ -46,8 +48,33 @@ flowchart LR
   - **LLM**: o modelo que gera as respostas.
 - **PostgreSQL** guarda os dados.
 - **Langfuse** recebe os traces de cada conversa.
-- **Painel do analista** (página do app Flask): onde as ações sensíveis são aprovadas
-  ou recusadas.
+- **Painel do analista** (página estática servida pelo FastAPI): onde as ações
+  sensíveis são aprovadas ou recusadas.
+
+## Estrutura do código
+
+O repositório é um monorepo com um único pacote Python gerenciado pelo uv. O backend
+é separado por componente da arquitetura, e o frontend fica isolado em `web/`.
+
+```
+src/assistente_bancario_ia/
+├── main.py          # cria o app FastAPI
+├── api/             # rotas FastAPI (endpoints JSON)
+├── agent/           # grafo do LangGraph e guardrails
+├── rag/             # busca nos documentos (pgvector + busca textual)
+├── tools/           # saldo, extrato, Pix, cartão
+├── llm/             # clientes Groq e Ollama
+├── db/              # conexão e modelos do PostgreSQL
+└── web/             # frontend: arquivos estáticos
+    ├── index.html   # web chat do cliente
+    ├── painel.html  # painel do analista
+    ├── css/
+    └── js/
+```
+
+As pastas são criadas conforme as etapas do roadmap avançam: as etapas 1 a 4 rodam
+no terminal e usam só `llm/`, `agent/`, `rag/`, `tools/` e `db/`. As pastas `api/`
+e `web/` entram na etapa 5.
 
 ## Stack e infraestrutura
 
@@ -55,7 +82,7 @@ flowchart LR
 | ------------------- | -------------------------------------------------------------------------------------------------- |
 | Linguagem e projeto | Python, uv, Pydantic                                                                               |
 | IA                  | LangChain, LangGraph                                                                               |
-| Web                 | Flask                                                                                              |
+| Web                 | FastAPI (backend), HTML, CSS e JavaScript puros (frontend)                                         |
 | Dados               | PostgreSQL com pgvector                                                                            |
 | Observabilidade     | Langfuse                                                                                           |
 | Infra               | Docker, GitHub Actions                                                                             |
