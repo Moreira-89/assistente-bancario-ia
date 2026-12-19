@@ -22,9 +22,9 @@ O que o sistema faz, o que não faz e a arquitetura-alvo.
 
 ```mermaid
 flowchart LR
-    U[Cliente] --> S[Web chat<br/>Streamlit]
-    S --> A[API<br/>FastAPI]
-    A --> G[Agente<br/>LangGraph]
+    U[Cliente] --> W[App web<br/>Flask]
+    AN[Analista] --> W
+    W --> G[Agente<br/>LangGraph]
 
     G --> GR[Guardrails]
     G --> R[RAG<br/>pgvector + busca textual]
@@ -34,13 +34,11 @@ flowchart LR
     R --> DB[(PostgreSQL)]
     T --> DB
     G -. traces .-> LF[Langfuse]
-
-    AN[Analista] --> P[Painel do analista<br/>aprovações]
-    P --> A
+    W --> DB
 ```
 
-- **Streamlit** é a interface de chat.
-- **FastAPI** expõe o assistente como API.
+- **Flask** é o backend e o frontend num só framework: serve o web chat do cliente
+  e o painel do analista, e chama o agente.
 - **LangGraph** orquestra o agente, que usa quatro componentes:
   - **Guardrails**: barram entradas e saídas indevidas, como prompt injection e dados pessoais.
   - **RAG**: busca nos documentos com pgvector (busca semântica) combinada com busca textual.
@@ -48,7 +46,8 @@ flowchart LR
   - **LLM**: o modelo que gera as respostas.
 - **PostgreSQL** guarda os dados.
 - **Langfuse** recebe os traces de cada conversa.
-- **Painel do analista**: onde as ações sensíveis são aprovadas ou recusadas.
+- **Painel do analista** (página do app Flask): onde as ações sensíveis são aprovadas
+  ou recusadas.
 
 ## Stack e infraestrutura
 
@@ -56,6 +55,7 @@ flowchart LR
 | ------------------- | -------------------------------------------------------------------------------------------------- |
 | Linguagem e projeto | Python, uv, Pydantic                                                                               |
 | IA                  | LangChain, LangGraph                                                                               |
+| Web                 | Flask                                                                                              |
 | Dados               | PostgreSQL com pgvector                                                                            |
 | Observabilidade     | Langfuse                                                                                           |
 | Infra               | Docker, GitHub Actions                                                                             |

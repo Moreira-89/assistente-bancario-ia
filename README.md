@@ -31,7 +31,7 @@ Um segundo painel mostra a **qualidade, o custo e a latência** de cada conversa
 | 2 | **RAG** sobre as normas do BCB e os documentos do banco, com citação da fonte | Terminal |
 | 3 | **Avaliação** no CI e rastreamento das conversas com Langfuse | Terminal |
 | 4 | **Agentes**: saldo, extrato, bloqueio de cartão e contestação de Pix com aprovação humana | Terminal |
-| 5 | **Produto**: API em FastAPI, web chat em Streamlit, painel do analista, Docker, CI/CD e deploy no Azure | Web |
+| 5 | **Produto**: app web em Flask (web chat e painel do analista), Docker, CI/CD e deploy no Azure | Web |
 | 6 | **Segurança e custos**: prompt injection, proteção de dados pessoais (LGPD), cache e roteamento de modelos | Web |
 | 7–9 | **Avançado**: servidor MCP, integração entre agentes (A2A) e fine-tuning com LoRA de um classificador de intenção | — |
 
