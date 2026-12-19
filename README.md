@@ -2,40 +2,41 @@
 
 > 🚧 Projeto em desenvolvimento
 
-Um assistente de atendimento para um **banco fictício**, feito para estudar
-Engenharia de IA na prática: respostas baseadas em documentos, chamada de ações
-com segurança e o momento certo de passar a conversa para um humano.
+Um assistente de atendimento para um **banco fictício**, construído por etapas para
+estudar Engenharia de IA na prática.
 
 ## O problema
 
-A central de atendimento de um banco recebe milhares de mensagens por dia, e elas
-são de tipos bem diferentes:
+A central de atendimento de um banco recebe milhares de mensagens por dia, de três
+tipos: **dúvidas** sobre produtos e regras, **pedidos de ação** (bloquear cartão,
+contestar um Pix) e **reclamações**. O assistente responde as dúvidas com base em
+documentos e cita a fonte, executa ações simples com segurança e encaminha para um
+humano o que exige decisão.
 
-- **Dúvidas** sobre produtos e regras: "Qual o limite do Pix à noite?"
-- **Pedidos de ação**: bloquear um cartão, contestar um Pix
-- **Reclamações**
+## Resultado esperado
 
-Responder tudo com uma pessoa é caro e lento. Responder tudo com uma IA é
-arriscado: ela pode inventar regras ou executar uma ação que não deveria.
+Uma pessoa abre um link e pergunta qual é o prazo de devolução de um Pix. A resposta
+**cita a norma do Banco Central** que trata do assunto.
 
-## O que o assistente faz
+Depois, ela pede para contestar um Pix. O assistente não decide sozinho: o pedido
+fica **aguardando a aprovação de um analista** num painel.
 
-| Tipo de mensagem | Como o assistente trata |
-|---|---|
-| Dúvida | Responde com base nos documentos do banco e **cita a fonte** |
-| Ação simples | Executa com **segurança** (confirma antes, valida os dados) |
-| Caso que exige decisão | **Encaminha para um atendente humano** |
+Um segundo painel mostra a **qualidade, o custo e a latência** de cada conversa.
 
-## Tecnologias
+## Roadmap
 
-- **Python 3.14**
-- **[uv](https://docs.astral.sh/uv/)** para gerenciar o projeto e as dependências
-- **[Groq](https://groq.com/)** com o modelo `openai/gpt-oss-120b`
-- **Interface web** para conversar com o assistente
-- **pre-commit + [Gitleaks](https://github.com/gitleaks/gitleaks)** para impedir
-  que chaves de API sejam commitadas
+| Etapa | O que entra | Formato |
+|---|---|---|
+| 1 | **Fundamentos de LLM**: intenção, extração de dados, streaming, modelo por API e local | Terminal |
+| 2 | **RAG** sobre as normas do BCB e os documentos do banco, com citação da fonte | Terminal |
+| 3 | **Avaliação** no CI e rastreamento das conversas com Langfuse | Terminal |
+| 4 | **Agentes**: saldo, extrato, bloqueio de cartão e contestação de Pix com aprovação humana | Terminal |
+| 5 | **Produto**: API em FastAPI, web chat em Streamlit, painel do analista, Docker, CI/CD e deploy no Azure | Web |
+| 6 | **Segurança e custos**: prompt injection, proteção de dados pessoais (LGPD), cache e roteamento de modelos | Web |
+| 7–9 | **Avançado**: servidor MCP, integração entre agentes (A2A) e fine-tuning com LoRA de um classificador de intenção | — |
 
-As decisões técnicas e os limites do modelo estão em [docs/design.md](docs/design.md).
+O que o sistema faz e não faz, a arquitetura-alvo, a stack e os dados estão em
+[docs/DESIGN.md](docs/DESIGN.md).
 
 ## Como rodar
 
@@ -50,12 +51,32 @@ cd assistente-bancario-ia
 # 2. Instalar as dependências (cria o .venv)
 uv sync
 
-# 3. Ativar o hook do Gitleaks
+# 3. Ativar o pre-commit (veja a seção abaixo)
 uv run pre-commit install
 
 # 4. Configurar a chave da Groq
 cp .env.example .env
 # edite o .env e coloque sua chave em GROQ_API_KEY
+```
+
+### Pre-commit com Gitleaks
+
+O projeto usa o [pre-commit](https://pre-commit.com/) para rodar o
+[Gitleaks](https://github.com/gitleaks/gitleaks) antes de cada commit. Se houver uma
+chave de API ou senha nos arquivos, **o commit é bloqueado**.
+
+O `uv sync` já instala o pre-commit, mas o hook do Git não vem junto com o clone.
+Por isso, depois de clonar, é preciso ativá-lo **uma vez**:
+
+```bash
+uv run pre-commit install
+```
+
+A partir daí ele roda sozinho a cada `git commit`. Para verificar o projeto inteiro
+manualmente:
+
+```bash
+uv run pre-commit run --all-files
 ```
 
 ## Licença
